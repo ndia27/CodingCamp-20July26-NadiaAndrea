@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense &amp; Budget Equalizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Storage unavailability warning banner -->
+  <div id="storage-banner" class="storage-banner hidden" role="alert" aria-live="polite"></div>
+
+  <header>
+    <div class="header-inner">
+      <h1>Expense &amp; Budget Equalizer</h1>
+      <button type="button" id="reset-all-btn" class="btn btn-danger">Reset All Data</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Budget Section: Set budget per category -->
+    <section id="budget-section" aria-labelledby="budget-section-title">
+      <h2 id="budget-section-title">💰 Set Budget</h2>
+
+      <div id="budget-form-container">
+        <form id="budget-form" novalidate>
+          <div class="form-group">
+            <label for="category-name">Category Name</label>
+            <input
+              type="text"
+              id="category-name"
+              name="category-name"
+              maxlength="50"
+              placeholder="e.g. Makanan, Transportasi"
+              autocomplete="off"
+            >
+            <span id="category-name-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="budget-amount">Budget Amount</label>
+            <input
+              type="number"
+              id="budget-amount"
+              name="budget-amount"
+              min="0.01"
+              max="999999999.99"
+              step="0.01"
+              placeholder="0.00"
+            >
+            <span id="budget-amount-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" id="budget-submit-btn" class="btn btn-primary">Save Budget</button>
+        </form>
+      </div>
+
+      <div id="budget-list-container">
+        <h3>Budget Categories</h3>
+        <ul id="budget-list" aria-label="Budget category list">
+          <!-- Budget items rendered by UIRenderer.renderBudgetList() -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Expense Section: Add / edit expenses -->
+    <section id="expense-section" aria-labelledby="expense-section-title">
+      <h2 id="expense-section-title">📝 Add Expense</h2>
+
+      <div id="expense-form-container">
+        <form id="expense-form" novalidate>
+          <div class="form-group">
+            <label for="expense-name">Item Name</label>
+            <input
+              type="text"
+              id="expense-name"
+              name="expense-name"
+              maxlength="100"
+              placeholder="e.g. Makan siang, Bensin"
+              autocomplete="off"
+            >
+            <span id="expense-name-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-amount">Amount</label>
+            <input
+              type="number"
+              id="expense-amount"
+              name="expense-amount"
+              min="1"
+              max="999999999"
+              step="1"
+              placeholder="0"
+            >
+            <span id="expense-amount-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-category">Category</label>
+            <select id="expense-category" name="expense-category">
+              <option value="" disabled selected>-- Select a category --</option>
+              <!-- Options populated by UIRenderer.renderCategoryDropdown() -->
+            </select>
+            <span id="expense-category-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-date">Date</label>
+            <input
+              type="date"
+              id="expense-date"
+              name="expense-date"
+            >
+            <span id="expense-date-error" class="field-error-msg" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" id="expense-submit-btn" class="btn btn-primary" disabled>Add Expense</button>
+        </form>
+      </div>
+
+      <div id="expense-list-container">
+        <h3>Expense Records</h3>
+        <ul id="expense-list" aria-label="Expense list">
+          <!-- Expense items rendered by UIRenderer.renderExpenseList() -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Summary Section: Per-category and overall totals -->
+    <section id="summary-section" aria-labelledby="summary-section-title">
+      <h2 id="summary-section-title">📊 Budget Summary</h2>
+
+      <div id="budget-summary" aria-label="Budget summary per category">
+        <!-- Summary cards rendered by UIRenderer.renderBudgetSummary() -->
+      </div>
+
+      <div id="overall-summary" aria-label="Overall totals summary">
+        <!-- Overall totals rendered by UIRenderer.renderOverallSummary() -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification container (fixed overlay) -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false">
+    <!-- Toast messages dynamically inserted by UIRenderer.showToast() -->
+  </div>
+
+  <!-- Confirm modal dialog overlay -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">Confirm Action</h3>
+      <p id="modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-confirm-btn" class="btn btn-danger">Confirm</button>
+        <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
